@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234f46e5'/%3E%3Ctext x='50' y='69' font-family='Georgia,serif' font-size='54' font-weight='700' fill='white' text-anchor='middle'%3EAa%3C/text%3E%3C/svg%3E">
+<title>氨基酸速记练习 · 20 种蛋白质氨基酸</title>
+<style>
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  sub{font-size:.72em;vertical-align:-.22em;line-height:0}
+  body{
+    margin:0;min-height:100vh;color:#1e293b;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:radial-gradient(1100px 520px at 8% -12%,#dbe4ff 0%,rgba(219,228,255,0) 60%),radial-gradient(900px 480px at 108% 4%,#f3e8ff 0%,rgba(243,232,255,0) 55%),#f4f6fb;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit}
+  .app{max-width:860px;margin:0 auto;padding:36px 20px 64px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font:700 17px/1 "Times New Roman",serif;letter-spacing:.5px;background:linear-gradient(135deg,#4f46e5,#9333ea);box-shadow:0 8px 18px -6px rgba(79,70,229,.6)}
+  h1{font-size:20px;margin:0 0 3px;letter-spacing:.01em}
+  .subtitle{margin:0;font-size:12.5px;color:#64748b}
+  .ghost-btn{border:1px solid #e2e8f0;background:rgba(255,255,255,.85);color:#475569;padding:9px 16px;border-radius:12px;font-size:13.5px;cursor:pointer;transition:.18s}
+  .ghost-btn:hover{border-color:#c7d2fe;color:#4338ca;background:#fff}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .stat{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;box-shadow:0 6px 16px -12px rgba(15,23,42,.25)}
+  .stat b{font-size:20px;font-weight:700;letter-spacing:.02em}
+  .stat span{font-size:11.5px;color:#64748b}
+  .card{background:#fff;border-radius:24px;border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 60px -30px rgba(30,41,59,.35),0 2px 8px rgba(30,41,59,.04);padding:34px 34px 28px;animation:cardIn .45s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .pill{font-size:12px;padding:5px 12px;border-radius:999px;background:#eef2ff;color:#4338ca;font-weight:600;letter-spacing:.02em}
+  .pill.soft{background:#f1f5f9;color:#64748b;font-weight:500}
+  .prompt{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 0 4px}
+  .struct-label{font-size:11.5px;letter-spacing:.18em;color:#94a3b8;margin-bottom:10px}
+  .struct-formula{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:30px;line-height:1.3;color:#0f172a}
+  .struct-formula .r{color:#4f46e5;font-weight:700}
+  .struct-svg{display:flex;align-items:center;justify-content:center;gap:2px}
+  .struct-svg svg.mol{height:126px;width:auto;display:block}
+  td.r svg.mol{height:78px;width:auto;vertical-align:middle;display:inline-block}
+  .struct-gen{margin-top:12px;font-size:12.5px;color:#94a3b8;font-family:"Cambria Math","Times New Roman",serif}
+  .ring-note{font-family:inherit;font-size:12px;color:#94a3b8;margin-left:8px;letter-spacing:0}
+  .prompt-text{font-size:38px;font-weight:700;letter-spacing:.02em;color:#0f172a;line-height:1.2}
+  .prompt-text.code{font-family:"Cambria Math","Times New Roman",serif;font-size:50px;font-weight:600;letter-spacing:.04em}
+  .prompt-text.one{font-size:64px;font-weight:700}
+  .prompt-tag{margin-top:10px;font-size:12px;color:#94a3b8;letter-spacing:.08em}
+  .question{font-size:16.5px;color:#475569;text-align:center;margin:4px 0 22px;line-height:1.6}
+  .answer-row{display:flex;gap:10px}
+  #answerInput{flex:1;min-width:0;padding:15px 18px;font-size:17px;border:2px solid #e2e8f0;border-radius:14px;background:#f8fafc;outline:none;transition:.18s;color:#0f172a;font-family:inherit}
+  #answerInput::placeholder{color:#a8b3c4}
+  #answerInput:focus{border-color:#6366f1;background:#fff;box-shadow:0 0 0 4px rgba(99,102,241,.12)}
+  #answerInput[readonly]{background:#f8fafc}
+  .primary-btn{border:none;cursor:pointer;padding:15px 26px;border-radius:14px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:16px;font-weight:600;box-shadow:0 12px 24px -12px rgba(79,70,229,.8);transition:transform .15s,box-shadow .15s,opacity .15s;white-space:nowrap}
+  .primary-btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 16px 28px -12px rgba(79,70,229,.9)}
+  .primary-btn:active:not(:disabled){transform:none}
+  .primary-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .primary-btn.block{display:block;width:100%;margin-top:4px;padding:15px}
+  .feedback{margin-top:18px;border-radius:16px;padding:16px 18px;border:1px solid transparent;animation:fbIn .3s ease both}
+  .feedback.ok{background:#f0fdf4;border-color:#bbf7d0}
+  .feedback.bad{background:#fef2f2;border-color:#fecaca}
+  .fb-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+  .feedback.ok .fb-title{color:#15803d}
+  .feedback.bad .fb-title{color:#b91c1c}
+  .fb-icon{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex:none}
+  .feedback.ok .fb-icon{background:#22c55e}
+  .feedback.bad .fb-icon{background:#ef4444}
+  .fb-user{margin-top:8px;font-size:14px;color:#64748b}
+  .fb-answer{margin-top:6px;font-size:15px;color:#334155}
+  .fb-answer b{font-size:18px;color:#0f172a}
+  .fb-reveal{margin-top:10px;font-size:15px;color:#475569;font-family:"Cambria Math","Times New Roman",serif;letter-spacing:.02em}
+  .fb-reveal .dot{margin:0 8px;color:#cbd5e1}
+  .actions{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .link-btn{background:none;border:none;color:#94a3b8;font-size:13px;cursor:pointer;padding:6px 8px}
+  .link-btn:hover{color:#64748b;text-decoration:underline}
+  .link-btn.danger{color:#dc2626;font-weight:600}
+  .footer{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:12.5px;color:#94a3b8;padding:0 4px}
+  .modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .modal[hidden]{display:none}
+  .modal-panel{background:#fff;border-radius:20px;width:min(780px,100%);max-height:84vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 80px -30px rgba(15,23,42,.6)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #f1f5f9}
+  .modal-head h2{margin:0;font-size:16px}
+  .table-wrap{overflow:auto;padding:0 8px 8px}
+  table{width:100%;border-collapse:collapse}
+  th{position:sticky;top:0;background:#fff;text-align:left;font-size:11.5px;letter-spacing:.12em;color:#94a3b8;font-weight:600;padding:12px 14px;border-bottom:1px solid #e2e8f0}
+  td{padding:11px 14px;border-bottom:1px solid #f1f5f9;font-size:14px}
+  td.code{font-family:"Cambria Math","Times New Roman",serif;font-size:15px}
+  td.r{font-family:"Cambria Math","Times New Roman",serif;font-size:14px;color:#475569}
+  .top-actions{display:flex;gap:8px;align-items:center}
+  .badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;margin-left:5px;border-radius:10px;background:#e2e8f0;color:#475569;font-size:11px;font-weight:700;vertical-align:1px}
+  .badge.hot{background:#fee2e2;color:#b91c1c}
+  .review-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:14px;padding:10px 16px;margin-bottom:14px;font-size:13.5px}
+  .review-bar b{font-size:15px;margin:0 2px}
+  .review-exit{background:#fff;border:1px solid #fdba74;color:#9a3412;border-radius:9px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+  .review-exit:hover{background:#ffedd5}
+  .wrong-wrap{flex:1;min-height:0;overflow:auto;padding:6px 20px}
+  .wrong-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px solid #f1f5f9}
+  .wrong-item:last-child{border-bottom:none}
+  .wi-name{font-size:15px;font-weight:600;color:#0f172a}
+  .wi-codes{font-family:"Cambria Math","Times New Roman",serif;font-size:13.5px;color:#64748b;margin-left:8px}
+  .wi-meta{font-size:12px;color:#94a3b8;text-align:right;line-height:1.7;white-space:nowrap}
+  .wi-meta b{color:#b91c1c;font-weight:600}
+  .wrong-empty{padding:46px 20px;text-align:center;color:#94a3b8;font-size:14px;line-height:1.9}
+  .wrong-hint{padding:8px 2px 2px;font-size:12px;color:#94a3b8}
+  .wrong-save{padding:0 20px 10px;font-size:11.5px;color:#94a3b8}
+  .wrong-save.warn{color:#b45309}
+  .wrong-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-top:1px solid #f1f5f9}
+  .fb-note{margin-top:9px;font-size:13px;font-weight:600;color:#15803d}
+  .done-panel{padding:16px 0 8px;text-align:center;animation:fbIn .3s ease both}
+  .done-emoji{font-size:42px;line-height:1}
+  .done-title{font-size:20px;font-weight:700;margin-top:10px;color:#0f172a}
+  .done-sub{font-size:13.5px;color:#64748b;margin:8px 0 22px}
+  @keyframes fbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  .shake{animation:shake .35s}
+  @media (max-width:620px){
+    .app{padding:22px 14px 48px}
+    .subtitle{display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .card{padding:24px 18px 20px;border-radius:20px}
+    .prompt{min-height:120px}
+    .prompt-text{font-size:30px}
+    .prompt-text.code{font-size:40px}
+    .prompt-text.one{font-size:54px}
+    .struct-formula{font-size:24px}
+    .answer-row{flex-direction:column}
+    .primary-btn{width:100%}
+    .footer{flex-direction:column;align-items:flex-start;gap:8px}
+    .top-actions{gap:6px}
+    .top-actions .ghost-btn{padding:8px 10px;font-size:12.5px}
+    .review-bar{font-size:12.5px;padding:9px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">Aa</div>
+      <div>
+        <h1>氨基酸速记练习</h1>
+        <p class="subtitle">20 种蛋白质氨基酸 · 中文名称 / 三字母 / 单字母</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="ghost-btn" id="wrongBtn" type="button">错题本<span class="badge" id="wrongCount">0</span></button>
+      <button class="ghost-btn" id="tableBtn" type="button">对照表</button>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="答题统计">
+    <div class="stat"><b id="statTotal">0</b><span>已答题目</span></div>
+    <div class="stat"><b id="statCorrect">0</b><span>答对</span></div>
+    <div class="stat"><b id="statRate">—</b><span>正确率</span></div>
+    <div class="stat"><b id="statStreak">0</b><span>连续答对</span></div>
+  </section>
+
+  <div class="review-bar" id="reviewBar" hidden>
+    <span>错题复习中 · 还剩 <b id="reviewLeft">0</b> 种没掌握</span>
+    <button class="review-exit" id="exitReviewBtn" type="button">退出复习</button>
+  </div>
+
+  <section class="card">
+    <div class="qmeta" id="qmeta">
+      <span class="pill" id="qIndex">第 1 题</span>
+      <span class="pill soft" id="qForm">结构式</span>
+    </div>
+    <div class="prompt" id="promptArea" aria-live="polite"></div>
+    <p class="question" id="questionText"></p>
+    <form class="answer-row" id="answerForm" autocomplete="off">
+      <input id="answerInput" type="text" placeholder="输入你的答案" aria-label="你的答案" spellcheck="false" autocomplete="off">
+      <button class="primary-btn" id="submitBtn" type="submit">提交</button>
+    </form>
+    <div class="feedback" id="feedback" hidden aria-live="polite"></div>
+    <div class="actions">
+      <button class="primary-btn block" id="nextBtn" type="button" hidden>下一题 →</button>
+      <button class="link-btn" id="skipBtn" type="button">不会，直接看答案</button>
+    </div>
+    <div class="done-panel" id="donePanel" hidden>
+      <div class="done-emoji">🎉</div>
+      <div class="done-title">错题全部掌握</div>
+      <div class="done-sub">这轮错题都答对了，错题本已清空。</div>
+      <button class="primary-btn" id="doneExitBtn" type="button">返回普通练习</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Enter 提交 · 答完后 Enter 进入下一题</span>
+    <button class="link-btn" id="resetBtn" type="button">重新开始</button>
+  </footer>
+</main>
+
+<div class="modal" id="tableModal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="tableTitle">
+    <div class="modal-head">
+      <h2 id="tableTitle">20 种蛋白质氨基酸对照表</h2>
+      <button class="ghost-btn" id="closeTableBtn" type="button">关闭</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>中文名称</th><th>三字母</th><th>单字母</th><th>R 基（结构式）</th></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="wrongModal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="wrongTitle">
+    <div class="modal-head">
+      <h2 id="wrongTitle">错题本</h2>
+      <button class="ghost-btn" id="closeWrongBtn" type="button">关闭</button>
+    </div>
+    <div class="wrong-wrap" id="wrongBody"></div>
+    <div class="wrong-save" id="wrongSave"></div>
+    <div class="wrong-foot">
+      <button class="link-btn" id="clearWrongBtn" type="button">清空错题本</button>
+      <button class="primary-btn" id="startReviewBtn" type="button">开始复习</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const AMINO_ACIDS = [
+  {zh:'甘氨酸',   three:'Gly', one:'G', r:'H'},
+  {zh:'丙氨酸',   three:'Ala', one:'A', r:'CH<sub>3</sub>'},
+  {zh:'缬氨酸',   three:'Val', one:'V', r:'CH(CH<sub>3</sub>)<sub>2</sub>'},
+  {zh:'亮氨酸',   three:'Leu', one:'L', r:'CH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub>'},
+  {zh:'异亮氨酸', three:'Ile', one:'I', r:'CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>'},
+  {zh:'脯氨酸',   three:'Pro', one:'P', mol:'pro', r:'—CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>—<span class="ring-note">与 α-N 连成五元环</span>'},
+  {zh:'苯丙氨酸', three:'Phe', one:'F', mol:'phe', r:'CH<sub>2</sub>–C<sub>6</sub>H<sub>5</sub>'},
+  {zh:'色氨酸',   three:'Trp', one:'W', mol:'trp', r:'CH<sub>2</sub>–C<sub>8</sub>H<sub>6</sub>N<span class="ring-note">吲哚环</span>'},
+  {zh:'酪氨酸',   three:'Tyr', one:'Y', mol:'tyr', r:'CH<sub>2</sub>–C<sub>6</sub>H<sub>4</sub>–OH'},
+  {zh:'丝氨酸',   three:'Ser', one:'S', r:'CH<sub>2</sub>OH'},
+  {zh:'苏氨酸',   three:'Thr', one:'T', r:'CH(OH)CH<sub>3</sub>'},
+  {zh:'半胱氨酸', three:'Cys', one:'C', r:'CH<sub>2</sub>SH'},
+  {zh:'甲硫氨酸', three:'Met', one:'M', r:'CH<sub>2</sub>CH<sub>2</sub>SCH<sub>3</sub>', alias:['蛋氨酸']},
+  {zh:'天冬酰胺', three:'Asn', one:'N', r:'CH<sub>2</sub>CONH<sub>2</sub>', alias:['天门冬酰胺']},
+  {zh:'谷氨酰胺', three:'Gln', one:'Q', r:'CH<sub>2</sub>CH<sub>2</sub>CONH<sub>2</sub>'},
+  {zh:'天冬氨酸', three:'Asp', one:'D', r:'CH<sub>2</sub>COOH', alias:['天门冬氨酸']},
+  {zh:'谷氨酸',   three:'Glu', one:'E', r:'CH<sub>2</sub>CH<sub>2</sub>COOH'},
+  {zh:'赖氨酸',   three:'Lys', one:'K', r:'CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub>'},
+  {zh:'精氨酸',   three:'Arg', one:'R', r:'CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>–NH–C(NH)NH<sub>2</sub>'},
+  {zh:'组氨酸',   three:'His', one:'H', mol:'his', r:'CH<sub>2</sub>–C<sub>3</sub>H<sub>3</sub>N<sub>2</sub><span class="ring-note">咪唑环</span>'}
+];
+
+/* ---------- 环状结构的 SVG 绘制 ---------- */
+const MOL_BOND = '#475569';
+const MOL_INK = '#0f172a';
+const MOL_FONT = "'Cambria Math','Times New Roman',serif";
+
+function molOpen(w, label){
+  return '<svg class="mol" viewBox="0 0 ' + w + ' 90" role="img" aria-label="' + label + '">';
+}
+function molBond(x1, y1, x2, y2){
+  return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) +
+         '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) +
+         '" stroke="' + MOL_BOND + '" stroke-width="1.7" stroke-linecap="round"/>';
+}
+function molPoly(pts){
+  return '<polygon points="' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') +
+         '" fill="none" stroke="' + MOL_BOND + '" stroke-width="1.7" stroke-linejoin="round"/>';
+}
+function molDouble(a, b, cx, cy){
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+  const ux = dx / L, uy = dy / L;
+  let nx = -uy, ny = ux;
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+  if((cx - mx) * nx + (cy - my) * ny < 0){ nx = -nx; ny = -ny; }
+  const t = 0.16, off = 4.6;
+  return molBond(a[0] + ux * L * t + nx * off, a[1] + uy * L * t + ny * off,
+                 b[0] - ux * L * t + nx * off, b[1] - uy * L * t + ny * off);
+}
+function molBondT(a, b, ta, tb){
+  ta = ta || 0; tb = tb || 0;
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+  const ux = dx / L, uy = dy / L;
+  return molBond(a[0] + ux * ta, a[1] + uy * ta, b[0] - ux * tb, b[1] - uy * tb);
+}
+function molDoubleT(a, b, cx, cy, ta, tb){
+  ta = ta || 0; tb = tb || 0;
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+  const ux = dx / L, uy = dy / L;
+  let nx = -uy, ny = ux;
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+  if((cx - mx) * nx + (cy - my) * ny < 0){ nx = -nx; ny = -ny; }
+  const off = 4.6;
+  return molBond(a[0] + ux * ta + nx * off, a[1] + uy * ta + ny * off,
+                 b[0] - ux * tb + nx * off, b[1] - uy * tb + ny * off);
+}
+function molText(x, y, txt, size, anchor){
+  size = size || 15;
+  anchor = anchor || 'middle';
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-family="' + MOL_FONT +
+         '" font-size="' + size + '" font-weight="600" fill="' + MOL_INK + '">' + txt + '</text>';
+}
+function molCH2(x, y, anchor){
+  anchor = anchor || 'end';
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-family="' + MOL_FONT +
+         '" font-size="16" font-weight="600" fill="' + MOL_INK + '">CH<tspan dy="4" font-size="11">2</tspan></text>';
+}
+function hexPoints(cx, cy, r){
+  const pts = [];
+  for(let i = 0; i < 6; i++){
+    const a = i * Math.PI / 3;
+    pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+  }
+  return pts;
+}
+
+function molPhe(){
+  const p = hexPoints(72, 45, 24);
+  let s = molOpen(104, '苯丙氨酸 R 基：苄基');
+  s += molPoly(p);
+  s += molDouble(p[1], p[2], 72, 45) + molDouble(p[3], p[4], 72, 45) + molDouble(p[5], p[0], 72, 45);
+  s += molBond(p[3][0], p[3][1], 34, 45);
+  s += molCH2(31, 51, 'end');
+  return s + '</svg>';
+}
+function molTyr(){
+  const p = hexPoints(70, 45, 24);
+  let s = molOpen(148, '酪氨酸 R 基：对羟基苄基');
+  s += molPoly(p);
+  s += molDouble(p[1], p[2], 70, 45) + molDouble(p[3], p[4], 70, 45) + molDouble(p[5], p[0], 70, 45);
+  s += molBond(p[3][0], p[3][1], 32, 45);
+  s += molCH2(29, 51, 'end');
+  s += molBond(p[0][0], p[0][1], 120, 45);
+  s += molText(123, 51, 'OH', 16, 'start');
+  return s + '</svg>';
+}
+function molHis(){
+  const v = [[49, 45], [68.3, 18.4], [99.6, 28.5], [99.6, 61.5], [68.3, 71.6]];
+  let s = molOpen(128, '组氨酸 R 基：咪唑环');
+  s += molBondT(v[0], v[1], 0, 0);
+  s += molBondT(v[1], v[2], 0, 6);
+  s += molBondT(v[2], v[3], 6, 0);
+  s += molBondT(v[3], v[4], 0, 5);
+  s += molBondT(v[4], v[0], 5, 0);
+  s += molDoubleT(v[0], v[1], 77, 45, 0, 0);
+  s += molDoubleT(v[3], v[4], 77, 45, 0, 6);
+  s += molBond(v[0][0], v[0][1], 30, 45);
+  s += molCH2(27, 51, 'end');
+  s += molText(v[2][0] - 4, v[2][1] + 5, 'NH', 14);
+  s += molText(v[4][0], v[4][1] + 5, 'N', 14);
+  return s + '</svg>';
+}
+function molTrp(){
+  const A = [88, 30], F = [109, 18], E = [130, 30], D = [130, 58], C = [109, 70], B = [88, 58];
+  const C3 = [62.5, 24.7], C2 = [44.9, 44], N1 = [62.5, 63.3];
+  let s = molOpen(136, '色氨酸 R 基：吲哚环');
+  s += molPoly([A, F, E, D, C, B]);
+  s += molDouble(A, F, 109, 44) + molDouble(E, D, 109, 44) + molDouble(C, B, 109, 44);
+  s += molBondT(A, C3, 0, 0);
+  s += molBondT(C3, C2, 0, 0);
+  s += molBondT(C2, N1, 0, 6);
+  s += molBondT(N1, B, 6, 0);
+  s += molBondT(B, A, 0, 0);
+  s += molDoubleT(C2, C3, 69.2, 44, 0, 0);
+  s += molBond(C3[0], C3[1], 40, 24.7);
+  s += molCH2(37, 30.7, 'end');
+  s += molText(N1[0], N1[1] + 5, 'HN', 14);
+  return s + '</svg>';
+}
+function molPro(){
+  const N = [60, 18], CA = [85.7, 36.7], CB = [75.9, 66.8], CG = [44.1, 66.8], CD = [34.3, 36.7];
+  let s = molOpen(162, '脯氨酸：五元环结构');
+  s += molBondT(N, CA, 6, 0);
+  s += molBondT(CA, CB, 0, 0);
+  s += molBondT(CB, CG, 0, 0);
+  s += molBondT(CG, CD, 0, 0);
+  s += molBondT(CD, N, 0, 6);
+  s += molBond(CA[0], CA[1], 108, 36.7);
+  s += molText(111, 42, 'COOH', 15, 'start');
+  s += molText(N[0], N[1] + 5, 'HN', 14);
+  return s + '</svg>';
+}
+
+const MOL_SVG = { phe: molPhe(), tyr: molTyr(), his: molHis(), trp: molTrp(), pro: molPro() };
+
+const FORM_LABEL = { structure:'结构式', zh:'中文名称', three:'三字母缩写', one:'单字母缩写' };
+const ASK_LABEL  = { zh:'中文名称', three:'英文三字母缩写', one:'英文单字母缩写' };
+const PROMPT_TAG = { zh:'中文名称', three:'三字母缩写', one:'单字母缩写' };
+const PLACEHOLDER = {
+  zh:'输入中文名称，例如：丝氨酸',
+  three:'输入三字母缩写，例如：Ser',
+  one:'输入单字母缩写，例如：S'
+};
+
+const $ = id => document.getElementById(id);
+const promptArea = $('promptArea');
+const questionText = $('questionText');
+const answerForm = $('answerForm');
+const answerInput = $('answerInput');
+const submitBtn = $('submitBtn');
+const feedback = $('feedback');
+const nextBtn = $('nextBtn');
+const skipBtn = $('skipBtn');
+const resetBtn = $('resetBtn');
+const tableBtn = $('tableBtn');
+const tableModal = $('tableModal');
+const closeTableBtn = $('closeTableBtn');
+const tableBody = $('tableBody');
+const qIndex = $('qIndex');
+const qForm = $('qForm');
+const qmeta = $('qmeta');
+const wrongBtn = $('wrongBtn');
+const wrongCount = $('wrongCount');
+const wrongModal = $('wrongModal');
+const closeWrongBtn = $('closeWrongBtn');
+const wrongBody = $('wrongBody');
+const wrongSave = $('wrongSave');
+const startReviewBtn = $('startReviewBtn');
+const clearWrongBtn = $('clearWrongBtn');
+const reviewBar = $('reviewBar');
+const reviewLeft = $('reviewLeft');
+const exitReviewBtn = $('exitReviewBtn');
+const donePanel = $('donePanel');
+const doneExitBtn = $('doneExitBtn');
+const statTotal = $('statTotal');
+const statCorrect = $('statCorrect');
+const statRate = $('statRate');
+const statStreak = $('statStreak');
+
+const state = { total:0, correct:0, streak:0, answered:false, current:null, lastZh:null, lockUntil:0, review:false, wrong:{} };
+
+const WRONG_KEY = 'aminoAcidQuiz.wrong.v1';
+
+let storageOK = true;
+try{
+  localStorage.setItem('__aaQuizTest__', '1');
+  localStorage.removeItem('__aaQuizTest__');
+}catch(e){
+  storageOK = false;
+}
+
+function loadWrongBook(){
+  try{
+    const raw = localStorage.getItem(WRONG_KEY);
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    if(!data || typeof data !== 'object') return;
+    Object.keys(data).forEach(zh => {
+      if(!AMINO_ACIDS.some(a => a.zh === zh)) return;
+      const rec = data[zh];
+      if(!rec || typeof rec !== 'object') return;
+      state.wrong[zh] = {
+        count: Math.max(1, Number(rec.count) || 1),
+        forms: (rec.forms && typeof rec.forms === 'object') ? rec.forms : {},
+        lastAt: Number(rec.lastAt) || 0
+      };
+    });
+  }catch(e){}
+}
+
+function saveWrongBook(){
+  try{ localStorage.setItem(WRONG_KEY, JSON.stringify(state.wrong)); }catch(e){}
+}
+
+function wrongTotal(){
+  return Object.keys(state.wrong).length;
+}
+
+function updateWrongBadge(){
+  const n = wrongTotal();
+  wrongCount.textContent = n;
+  wrongCount.classList.toggle('hot', n > 0);
+  reviewLeft.textContent = n;
+  startReviewBtn.disabled = n === 0;
+  clearWrongBtn.disabled = n === 0;
+}
+
+function rememberWrong(q){
+  const zh = q.aa.zh;
+  const rec = state.wrong[zh] || (state.wrong[zh] = { count:0, forms:{}, lastAt:0 });
+  rec.count += 1;
+  rec.lastAt = Date.now();
+  const key = q.promptForm + '>' + q.askForm;
+  rec.forms[key] = (rec.forms[key] || 0) + 1;
+  saveWrongBook();
+  updateWrongBadge();
+}
+
+function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+function makeQuestion(){
+  const pool = state.review ? AMINO_ACIDS.filter(a => state.wrong[a.zh]) : AMINO_ACIDS;
+  if(!pool.length) return null;
+  let aa;
+  do { aa = pick(pool); } while (pool.length > 1 && aa.zh === state.lastZh);
+  state.lastZh = aa.zh;
+  const promptForm = pick(['structure', 'zh', 'three', 'one']);
+  const askForm = pick(['zh', 'three', 'one'].filter(f => f !== promptForm));
+  return { aa, promptForm, askForm };
+}
+
+function render(){
+  const q = state.current;
+  donePanel.hidden = true;
+  qmeta.hidden = false;
+  promptArea.hidden = false;
+  questionText.hidden = false;
+  answerForm.hidden = false;
+  reviewBar.hidden = !state.review;
+  updateWrongBadge();
+  qIndex.textContent = '第 ' + (state.total + 1) + ' 题';
+  qForm.textContent = FORM_LABEL[q.promptForm];
+
+  if(q.promptForm === 'structure'){
+    let label = '结构式 · R 基';
+    let body = '<span class="r">R</span> = ' + q.aa.r;
+    let gen = 'α-氨基酸通式：H<sub>2</sub>N—CH(R)—COOH';
+    if(q.aa.mol === 'pro'){
+      label = '结构式（环状）';
+      body = MOL_SVG.pro;
+      gen = '脯氨酸的 α-N 与侧链连成五元环';
+    } else if(q.aa.mol){
+      body = '<span class="r">R</span> = ' + MOL_SVG[q.aa.mol];
+    }
+    const wrap = q.aa.mol ? 'struct-formula struct-svg' : 'struct-formula';
+    promptArea.innerHTML =
+      '<div class="struct-label">' + label + '</div>' +
+      '<div class="' + wrap + '">' + body + '</div>' +
+      '<div class="struct-gen">' + gen + '</div>';
+  } else {
+    const cls = q.promptForm === 'three' ? 'prompt-text code'
+              : q.promptForm === 'one' ? 'prompt-text one'
+              : 'prompt-text';
+    promptArea.innerHTML =
+      '<div class="' + cls + '">' + q.aa[q.promptForm] + '</div>' +
+      '<div class="prompt-tag">' + PROMPT_TAG[q.promptForm] + '</div>';
+  }
+
+  const subject = q.promptForm === 'structure' ? '该氨基酸'
+                : q.promptForm === 'zh' ? q.aa.zh
+                : q.aa[q.promptForm];
+  const gap = (q.promptForm === 'three' || q.promptForm === 'one') ? ' ' : '';
+  questionText.textContent = subject + gap + '的' + ASK_LABEL[q.askForm] + '是（　）';
+  answerInput.placeholder = PLACEHOLDER[q.askForm];
+  answerInput.value = '';
+  answerInput.readOnly = false;
+  answerInput.disabled = false;
+  submitBtn.disabled = false;
+  feedback.hidden = true;
+  feedback.innerHTML = '';
+  feedback.className = 'feedback';
+  nextBtn.hidden = true;
+  skipBtn.hidden = false;
+  state.answered = false;
+  state.lockUntil = Date.now() + 350;
+  answerInput.focus();
+}
+
+function updateStats(){
+  statTotal.textContent = state.total;
+  statCorrect.textContent = state.correct;
+  statRate.textContent = state.total ? Math.round(state.correct / state.total * 100) + '%' : '—';
+  statStreak.textContent = state.streak;
+}
+
+function normalizeText(s){
+  return String(s)
+    .replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .replace(/[\s\u3000]+/g, '');
+}
+
+function isCorrect(q, raw){
+  const v = normalizeText(raw);
+  if(q.askForm === 'zh'){
+    const cleaned = v.replace(/[（）()，,。.、；;：:]/g, '');
+    return [q.aa.zh].concat(q.aa.alias || []).indexOf(cleaned) !== -1;
+  }
+  const letters = v.replace(/[^A-Za-z]/g, '').toLowerCase();
+  if(q.askForm === 'three') return letters === q.aa.three.toLowerCase();
+  return letters === q.aa.one.toLowerCase();
+}
+
+const HTML_ESCAPES = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' };
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => HTML_ESCAPES[c]); }
+
+function feedbackHtml(ok, raw, skipped, removed){
+  const q = state.current;
+  const title = ok ? '回答正确' : skipped ? '已显示答案' : '回答错误';
+  const icon = ok ? '✓' : '✗';
+  let html = '<div class="fb-title"><span class="fb-icon">' + icon + '</span>' + title + '</div>';
+  if(!ok && !skipped && raw && raw.trim()){
+    html += '<div class="fb-user">你的答案：' + escapeHtml(raw.trim()) + '</div>';
+  }
+  if(!ok){
+    html += '<div class="fb-answer">正确答案：<b>' + q.aa[q.askForm] + '</b></div>';
+  }
+  html += '<div class="fb-reveal">' + q.aa.zh +
+          '<span class="dot">·</span>' + q.aa.three +
+          '<span class="dot">·</span>' + q.aa.one + '</div>';
+  if(removed){
+    html += '<div class="fb-note">✓ 已从错题本移除</div>';
+  }
+  return html;
+}
+
+function submitAnswer(raw, skipped){
+  if(state.answered) return;
+  const q = state.current;
+  const ok = !skipped && isCorrect(q, raw);
+  let removed = false;
+  if(!ok){
+    rememberWrong(q);
+  } else if(state.review && state.wrong[q.aa.zh]){
+    delete state.wrong[q.aa.zh];
+    removed = true;
+    saveWrongBook();
+    updateWrongBadge();
+  }
+  state.answered = true;
+  state.total += 1;
+  if(ok){ state.correct += 1; state.streak += 1; } else { state.streak = 0; }
+  updateStats();
+
+  feedback.className = 'feedback ' + (ok ? 'ok' : 'bad');
+  feedback.innerHTML = feedbackHtml(ok, raw, skipped, removed);
+  feedback.hidden = false;
+
+  answerInput.readOnly = true;
+  submitBtn.disabled = true;
+  skipBtn.hidden = true;
+  nextBtn.hidden = false;
+  if(state.review){ reviewBar.hidden = false; }
+}
+
+function nextQuestion(){
+  state.current = makeQuestion();
+  if(!state.current){ showDone(); return; }
+  render();
+}
+
+function showDone(){
+  state.answered = true;
+  qmeta.hidden = true;
+  promptArea.hidden = true;
+  questionText.hidden = true;
+  answerForm.hidden = true;
+  feedback.hidden = true;
+  feedback.innerHTML = '';
+  feedback.className = 'feedback';
+  nextBtn.hidden = true;
+  skipBtn.hidden = true;
+  donePanel.hidden = false;
+  reviewBar.hidden = false;
+  reviewLeft.textContent = '0';
+  doneExitBtn.focus();
+}
+
+function shakeInput(){
+  answerInput.classList.remove('shake');
+  void answerInput.offsetWidth;
+  answerInput.classList.add('shake');
+  answerInput.focus();
+}
+
+answerInput.addEventListener('keydown', e => {
+  if(e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+  e.preventDefault();
+  if(Date.now() < state.lockUntil) return;
+  if(state.answered){ nextQuestion(); return; }
+  if(answerInput.value.trim()) submitAnswer(answerInput.value, false);
+  else shakeInput();
+});
+
+answerForm.addEventListener('submit', e => {
+  e.preventDefault();
+  if(state.answered || Date.now() < state.lockUntil) return;
+  if(answerInput.value.trim()) submitAnswer(answerInput.value, false);
+  else shakeInput();
+});
+
+nextBtn.addEventListener('click', nextQuestion);
+skipBtn.addEventListener('click', () => submitAnswer('', true));
+
+resetBtn.addEventListener('click', () => {
+  state.total = 0;
+  state.correct = 0;
+  state.streak = 0;
+  state.lastZh = null;
+  state.review = false;
+  reviewBar.hidden = true;
+  donePanel.hidden = true;
+  updateStats();
+  nextQuestion();
+});
+
+function rCell(a){
+  if(a.mol === 'pro') return MOL_SVG.pro;
+  if(a.mol) return 'R = ' + MOL_SVG[a.mol];
+  return 'R = ' + a.r;
+}
+
+tableBody.innerHTML = AMINO_ACIDS.map(a =>
+  '<tr><td>' + a.zh + '</td>' +
+  '<td class="code">' + a.three + '</td>' +
+  '<td class="code">' + a.one + '</td>' +
+  '<td class="r">' + rCell(a) + '</td></tr>'
+).join('');
+
+function openTable(){
+  tableModal.hidden = false;
+  closeTableBtn.focus();
+}
+function closeTable(){
+  tableModal.hidden = true;
+  tableBtn.focus();
+}
+tableBtn.addEventListener('click', openTable);
+closeTableBtn.addEventListener('click', closeTable);
+tableModal.addEventListener('click', e => { if(e.target === tableModal) closeTable(); });
+
+function renderWrongBook(){
+  updateWrongBadge();
+  wrongSave.textContent = storageOK
+    ? '错题已自动保存在本机浏览器，刷新页面不会丢失。'
+    : '当前浏览器无法本地保存，关闭页面后错题会丢失。';
+  wrongSave.classList.toggle('warn', !storageOK);
+  const items = Object.keys(state.wrong).map(zh => {
+    const aa = AMINO_ACIDS.find(a => a.zh === zh);
+    return aa ? { aa: aa, rec: state.wrong[zh] } : null;
+  }).filter(Boolean).sort((a, b) => (b.rec.lastAt || 0) - (a.rec.lastAt || 0));
+
+  if(!items.length){
+    wrongBody.innerHTML = '<div class="wrong-empty">还没有错题，继续加油。<br>答错或点“不会，直接看答案”的题目会自动收进这里。</div>';
+    return;
+  }
+  wrongBody.innerHTML = '<div class="wrong-hint">复习时答对一次，就会从错题本移出。</div>' + items.map(item => {
+    const aa = item.aa, rec = item.rec;
+    const forms = Object.keys(rec.forms || {}).map(k => {
+      const ask = k.split('>')[1];
+      return (FORM_LABEL[ask] || '') + ' ×' + rec.forms[k];
+    }).join(' · ');
+    return '<div class="wrong-item">' +
+      '<div><span class="wi-name">' + aa.zh + '</span><span class="wi-codes">' + aa.three + ' · ' + aa.one + '</span></div>' +
+      '<div class="wi-meta">错 <b>' + rec.count + '</b> 次' + (forms ? '<br>' + forms : '') + '</div>' +
+      '</div>';
+  }).join('');
+}
+
+function openWrongBook(){
+  resetClearButton();
+  renderWrongBook();
+  wrongModal.hidden = false;
+  closeWrongBtn.focus();
+}
+function closeWrongBook(){
+  resetClearButton();
+  wrongModal.hidden = true;
+  wrongBtn.focus();
+}
+
+function startReview(){
+  if(!wrongTotal()) return;
+  wrongModal.hidden = true;
+  tableModal.hidden = true;
+  state.review = true;
+  state.lastZh = null;
+  reviewBar.hidden = false;
+  updateWrongBadge();
+  nextQuestion();
+}
+
+function exitReview(){
+  state.review = false;
+  state.lastZh = null;
+  reviewBar.hidden = true;
+  donePanel.hidden = true;
+  nextQuestion();
+}
+
+let clearArmed = false;
+
+function resetClearButton(){
+  clearArmed = false;
+  clearWrongBtn.textContent = '清空错题本';
+  clearWrongBtn.classList.remove('danger');
+}
+
+function clearWrongBook(){
+  if(!wrongTotal()) return;
+  if(!clearArmed){
+    clearArmed = true;
+    clearWrongBtn.textContent = '再点一次确认清空';
+    clearWrongBtn.classList.add('danger');
+    return;
+  }
+  resetClearButton();
+  state.wrong = {};
+  saveWrongBook();
+  updateWrongBadge();
+  if(state.review){
+    state.review = false;
+    reviewBar.hidden = true;
+    state.lastZh = null;
+    wrongModal.hidden = true;
+    nextQuestion();
+  } else {
+    renderWrongBook();
+  }
+}
+
+wrongBtn.addEventListener('click', openWrongBook);
+closeWrongBtn.addEventListener('click', closeWrongBook);
+wrongModal.addEventListener('click', e => { if(e.target === wrongModal) closeWrongBook(); });
+startReviewBtn.addEventListener('click', startReview);
+clearWrongBtn.addEventListener('click', clearWrongBook);
+exitReviewBtn.addEventListener('click', exitReview);
+doneExitBtn.addEventListener('click', exitReview);
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    if(!wrongModal.hidden){ closeWrongBook(); return; }
+    if(!tableModal.hidden){ closeTable(); return; }
+  }
+  if(!wrongModal.hidden || !tableModal.hidden) return;
+  if(e.key !== 'Enter' || !state.answered || nextBtn.hidden) return;
+  if(e.target === document.body){ e.preventDefault(); nextQuestion(); }
+});
+
+loadWrongBook();
+updateStats();
+updateWrongBadge();
+nextQuestion();
+</script>
+</body>
+</html>
